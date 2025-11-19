@@ -6,6 +6,7 @@ class BadgeModel {
 
   const BadgeModel({required this.tier, required this.threshold});
 
+
   String get name => switch (tier) {
         BadgeTier.bronze => 'Bronze',
         BadgeTier.silver => 'Silver',

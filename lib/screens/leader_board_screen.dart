@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import '../controllers/app_controller.dart';
+import '../models/leaderboard_user.dart';
+import '../services/leaderboard_service.dart';
 import '../widgets/app_bottom_navigation.dart';
 
-/// Leaderboard screen showing top 5 users
 class LeaderBoardScreen extends StatelessWidget {
   static const String route = '/leaderboard';
-  
+
   const LeaderBoardScreen({super.key});
 
   @override
@@ -29,10 +27,25 @@ class LeaderBoardScreen extends StatelessWidget {
   }
 
   Widget _buildLeaderboardSection(BuildContext context) {
-    return GetBuilder<AppController>(
-      builder: (controller) {
-        final topUsers = controller.topFiveUsers;
-        
+    return StreamBuilder<List<LeaderboardUser>>(
+      stream: topUsersStream(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(
+            child: Text(
+              'No users yet to display.',
+              style: TextStyle(fontSize: 18),
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
+
+        final topUsers = snapshot.data!;
+
         return Card(
           elevation: 2,
           shape: RoundedRectangleBorder(
@@ -59,7 +72,7 @@ class LeaderBoardScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Text(
-                      'Top 5 Leaders',
+                      'Top 5 Users',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -80,6 +93,7 @@ class LeaderBoardScreen extends StatelessWidget {
     );
   }
 
+  /// Single leaderboard item
   Widget _buildLeaderboardItem(BuildContext context, LeaderboardUser user, int index) {
     final rankColors = [
       Colors.amber,
@@ -88,7 +102,7 @@ class LeaderBoardScreen extends StatelessWidget {
       Colors.green.shade300,
       Colors.green.shade300,
     ];
-    
+
     final rankIcons = [
       Icons.looks_one,
       Icons.looks_two,
@@ -96,10 +110,10 @@ class LeaderBoardScreen extends StatelessWidget {
       Icons.looks_4,
       Icons.looks_5,
     ];
-    
+
     final rankColor = rankColors[index];
     final rankIcon = rankIcons[index];
-    
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),

@@ -63,5 +63,3 @@ class AppBottomNavigation extends StatelessWidget {
     }
   }
 }
-
-

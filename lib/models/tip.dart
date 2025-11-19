@@ -3,6 +3,7 @@ class EcoTip {
   final String text;
   final List<String> tags;
 
+
   const EcoTip({required this.id, required this.text, required this.tags});
 
   factory EcoTip.fromJson(Map<String, dynamic> json) => EcoTip(

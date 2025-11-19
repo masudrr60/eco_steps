@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../controllers/app_controller.dart';
 import '../widgets/app_bottom_navigation.dart';
 
-/// Home screen showing welcome message, activities, and tips
+
 class HomeScreen extends StatelessWidget {
   static const String route = '/home';
   
@@ -14,7 +13,18 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('EcoSteps'),
+        title: Row(
+          children: [
+            Image.asset(
+              'assets/images/ecosteps_logo.png',
+              height: 40,
+              width: 40,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: 12),
+            const Text('EcoSteps'),
+          ],
+        ),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
@@ -33,9 +43,11 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildWelcomeSection(BuildContext context) {
+    // GetBuilder connects to AppController and rebuilds when controller.update() is called
+    // This gives us access to user data, points, activities, etc.
     return GetBuilder<AppController>(
       builder: (controller) {
-        final userName = controller.user?.displayName ?? 'Eco Friend';
+        final userName = controller.user?.displayName; //?? 'Eco Friend'
         return Card(
           elevation: 2,
           shape: RoundedRectangleBorder(
@@ -67,9 +79,10 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Hello, $userName!',
+                            'Hello, $userName',
                             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               color: Colors.green.shade800,
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -167,10 +180,10 @@ class HomeScreen extends StatelessWidget {
                         boxShadow: [
                           BoxShadow(
                             color: done
-                                ? Colors.green.withOpacity(0.3)
+                                ? Colors.green.withValues(alpha: 0.3)
                                 : (selected
-                                    ? Colors.green.withOpacity(0.2)
-                                    : Colors.grey.withOpacity(0.1)),
+                                    ? Colors.green.withValues(alpha: 0.2)
+                                    : Colors.grey.withValues(alpha: 0.1)),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -233,7 +246,7 @@ class HomeScreen extends StatelessWidget {
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 13,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     color: done
                                         ? Colors.green.shade800
@@ -254,7 +267,7 @@ class HomeScreen extends StatelessWidget {
                                         'Done',
                                         style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 9,
+                                          fontSize: 10,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
@@ -273,15 +286,74 @@ class HomeScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: controller.selectedActivitiesToday.isEmpty
-                        ? null
-                        : () => controller.saveSelectedToday(),
+                        ? () {
+                            // Show message when no activities are selected
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: const Row(
+                                  children: [
+                                    Icon(Icons.info_outline, color: Colors.white),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Please select activities first!',
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ],
+                                ),
+                                backgroundColor: Colors.orange,
+                                duration: const Duration(seconds: 2),
+                                behavior: SnackBarBehavior.floating,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                            );
+                          }
+                        : () async {
+                            // Store count before saving (since saveSelectedToday clears the list)
+                            final selectedCount = controller.selectedActivitiesToday.length;
+
+                            // Calculate total points that will be earned
+                            int totalPoints = 0;
+                            for (final activityId in controller.selectedActivitiesToday) {
+                              final activity = controller.activities.firstWhere((a) => a.id == activityId);
+                              totalPoints += activity.points;
+                            }
+
+                            // Save selected activities
+                            final success = await controller.saveSelectedToday();
+
+                            if (success && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Row(
+                                    children: [
+                                      const Icon(Icons.check_circle, color: Colors.white),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          '$selectedCount activities saved successfully! +$totalPoints points earned',
+                                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  backgroundColor: Colors.green,
+                                  duration: const Duration(seconds: 3),
+                                  behavior: SnackBarBehavior.floating,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                              );
+                            }
+                          },
                     icon: const Icon(Icons.save),
-                    label: const Text('Save Selected'),
+                    label: const Text('Save'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: Colors.grey.shade300,
-                      disabledForegroundColor: Colors.grey.shade600,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),
                 ),
@@ -344,7 +416,10 @@ class HomeScreen extends StatelessWidget {
                         Expanded(
                           child: Text(
                             tip.text,
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              height: 1.4,
+                            ),
                           ),
                         ),
                       ],

@@ -1,37 +1,28 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:intl/intl.dart';
-import 'package:cloud_firestore/cloud_firestore.dart'; // ✅ Added Firestore
+
+// App models - data structures
 import '../models/activity.dart';
-import '../models/completed_activity.dart';
 import '../models/badge.dart';
-import '../services/tips_service.dart';
+import '../models/completed_activity.dart';
 import '../models/tip.dart';
+import '../services/tips_service.dart';
 
-/// Leaderboard user model
-class LeaderboardUser {
-  final String name;
-  final int points;
-  final int rank;
 
-  const LeaderboardUser({
-    required this.name,
-    required this.points,
-    required this.rank,
-  });
-}
-
-/// AppController manages all app state and business logic
 class AppController extends GetxController {
   final TipsService tipsService;
   AppController({required this.tipsService});
 
+  // Firebase services - these connect to Google's servers
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn();
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance; // ✅ Firestore instance
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // App state
+  // App state - these variables store current app data
   User? user;
   int points = 0;
   bool _isInitialized = false;
@@ -44,7 +35,7 @@ class AppController extends GetxController {
   @override
   bool get initialized => _isInitialized;
 
-  final List<LeaderboardUser> leaderboard = [];
+  // Used by: Home screen to show activity cards, Dashboard to show history
   final List<ActivityDef> activities = const [
     ActivityDef(id: 'recycle', title: 'Recycling', points: 4),
     ActivityDef(id: 'tree', title: 'Tree Planting', points: 5),
@@ -56,204 +47,240 @@ class AppController extends GetxController {
     ActivityDef(id: 'carpool', title: 'Carpooling', points: 2),
   ];
 
+  // User's data that gets saved to database
   final List<CompletedActivity> history = <CompletedActivity>[];
   final List<EcoTip> tips = <EcoTip>[];
 
+  // Used by: isActivityDoneToday() to check if activity was done today
   String get _todayKey => DateFormat('yyyy-MM-dd').format(DateTime.now());
 
-  /// Initialize app and listen for auth changes
+  /// Called when app starts - sets up everything
   Future<void> load() async {
     _auth.authStateChanges().listen((User? firebaseUser) async {
-      user = firebaseUser;
+      user = firebaseUser;   // Update current user
       if (firebaseUser == null) {
         points = 0;
         history.clear();
         selectedActivitiesToday.clear();
       } else {
-        await _loadUserDataFromFirestore(); // ✅ Load user data automatically
+        await _loadUserDataFromFirestore(); // Load user data automatically
       }
       update();
     });
-
     final loadedTips = await tipsService.loadTips();
     tips
       ..clear()
       ..addAll(loadedTips);
 
-    _initializeLeaderboard();
-
     _isInitialized = true;
-    update();
   }
 
-  void _initializeLeaderboard() {
-    leaderboard.clear();
-    leaderboard.addAll([
-      const LeaderboardUser(name: 'Sarah Green', points: 450, rank: 1),
-      const LeaderboardUser(name: 'Eco Warrior', points: 320, rank: 2),
-      const LeaderboardUser(name: 'Nature Lover', points: 280, rank: 3),
-      const LeaderboardUser(name: 'Planet Saver', points: 210, rank: 4),
-      const LeaderboardUser(name: 'Green Hero', points: 185, rank: 5),
-    ]);
-  }
-
-  List<LeaderboardUser> get topFiveUsers => leaderboard.take(5).toList();
-
-  /// Google Sign-In
+  // Handle Google Sign-In process
   Future<String?> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) return 'Sign in cancelled';
 
+      // Step 2: Get authentication tokens from Google
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
+      // Step 3: Sign in to Firebase with Google credentials
       await _auth.signInWithCredential(credential);
-      user = _auth.currentUser;
+      user = _auth.currentUser; // Store the logged-in user
 
-      // ✅ After login, load or create user document
+      // Step 4: Create user document in database if first time
       await _initializeUserInFirestore();
 
-      update();
-      return null;
+      update(); // Refresh UI to show home screen
+      return null; // Success - no error
     } on FirebaseAuthException catch (e) {
-      return e.message ?? 'Google sign in failed';
+      return e.message ?? 'Google sign in failed'; // Firebase error
     } catch (e) {
-      return 'An error occurred during Google sign in';
+      return 'An error occurred during Google sign in'; // Other errors
     }
   }
 
-  /// Logout user
+  /// Log out current user
   Future<void> logout() async {
-    await _saveUserDataToFirestore(); // ✅ Save progress before logout
+    await _saveUserDataToFirestore();
     await _googleSignIn.signOut();
     await _auth.signOut();
   }
 
-  // ✅ Firestore: Initialize user doc if missing
+  /// Create user document in database for first-time users
   Future<void> _initializeUserInFirestore() async {
+    if (user == null) return; // No user logged in
+    
     try {
+      // Get reference to user's document in 'users' collection
       final userDoc = _firestore.collection('users').doc(user!.uid);
       final snapshot = await userDoc.get();
 
       if (!snapshot.exists) {
+        // First time user - create new document with default data
         await userDoc.set({
-          'email': user!.email,
+          'email': user!.email ?? '',
           'displayName': user!.displayName ?? 'EcoSteps User',
-          'photoURL': user!.photoURL,
           'points': 0,
-          'activities': [],
-          'badges': [],
+          'activities': <Map<String, dynamic>>[],        // No completed activities yet
+          'badges': <String>[],
           'createdAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
         });
+        debugPrint('User document initialized successfully');
       }
     } catch (e) {
-      print('Error initializing user in Firestore: $e');
+      // debugPrint('Error initializing user in Firestore: $e');
+      // Don't crash app if database fails - user can still use app offline
     }
   }
 
-  // ✅ Firestore: Save user data
+  /// Save user's current progress to database
   Future<void> _saveUserDataToFirestore() async {
     if (user == null) return;
+    int retryCount = 0;
+    const maxRetries = 3; // Try 3 times if network fails
+    
+    while (retryCount < maxRetries) {
+      try {
+        // Prepare data to save
+        final data = {
+          'email': user!.email,
+          'displayName': user!.displayName ?? 'EcoSteps User',
+          'points': points,
+          'activities': history.map((a) => {
+            'id': a.activityId,
+            'date': a.date.toIso8601String(),
+          }).toList(),
+          'badges': badges.map((b) => b.tier.name).toList(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        };
 
-    try {
-      final data = {
-        'email': user!.email,
-        'displayName': user!.displayName ?? 'EcoSteps User',
-        'photoURL': user!.photoURL,
-        'points': points,
-        'activities': history.map((a) => {
-          'id': a.activityId,
-          'date': a.date.toIso8601String(),
-        }).toList(),
-        'badges': badges.map((b) => b.tier.name).toList(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      };
-
-      await _firestore.collection('users').doc(user!.uid).set(data, SetOptions(merge: true));
-    } catch (e) {
-      print('Error saving user data to Firestore: $e');
+        // Save to database (merge: true means update existing data, don't replace)
+        await _firestore.collection('users').doc(user!.uid).set(
+          data, 
+          SetOptions(merge: true), // Don't delete other fields
+        );
+        return;
+      } catch (e) {
+        retryCount++;
+        // debugPrint('Error saving user data to Firestore (attempt $retryCount): $e');
+        if (retryCount >= maxRetries) {
+          // debugPrint('Failed to save user data after $maxRetries attempts');
+          return; // Give up after 3 attempts
+        }
+        
+        // Wait before trying again (1s, 2s, 3s)
+        await Future.delayed(Duration(seconds: retryCount));
+      }
     }
   }
 
-  // ✅ Firestore: Load user data
+
   Future<void> _loadUserDataFromFirestore() async {
     if (user == null) return;
-    
     try {
       final snapshot = await _firestore.collection('users').doc(user!.uid).get();
-
       if (!snapshot.exists) {
-        // First time user, initialize their document
+        // First time user - create new document
         await _initializeUserInFirestore();
         return;
       }
       
-      final data = snapshot.data()!;
-
-      points = data['points'] ?? 0;
-      history.clear();
-      
-      if (data['activities'] != null) {
-        history.addAll((data['activities'] as List<dynamic>).map((a) =>
-            CompletedActivity(
-              activityId: a['id'],
-              date: DateTime.parse(a['date']),
-            )));
+      final data = snapshot.data();
+      if (data == null) {
+        // debugPrint('User document exists but has no data');
+        await _initializeUserInFirestore();
+        return;
       }
+      points = (data['points'] as num?)?.toInt() ?? 0;
+      history.clear();
 
+      // Load completed activities from database
+      if (data['activities'] != null && data['activities'] is List) {
+        try {
+          final activitiesList = data['activities'] as List<dynamic>;
+          for (final activityData in activitiesList) {
+            // Check if activity data is valid before adding
+            if (activityData is Map<String, dynamic> && 
+                activityData['id'] != null && 
+                activityData['date'] != null) {
+              history.add(CompletedActivity(
+                activityId: activityData['id'] as String,        // Activity type
+                date: DateTime.parse(activityData['date'] as String), // When completed
+              ));
+            }
+          }
+        } catch (e) {
+          // debugPrint('Error parsing activities data: $e');
+        }
+      }
       update();
     } catch (e) {
-      print('Error loading user data from Firestore: $e');
+      // debugPrint('Error loading user data from Firestore: $e');
+      points = 0;
+      history.clear();
+      update();
     }
   }
 
+  /// Check if user already completed this activity today
   bool isActivityDoneToday(String activityId) {
     return history.any((activity) =>
     activity.activityId == activityId &&
         DateFormat('yyyy-MM-dd').format(activity.date) == _todayKey);
   }
 
+  /// Mark an activity as completed and award points
   Future<void> completeActivity(String activityId) async {
     if (isActivityDoneToday(activityId)) return;
 
+    // Find the activity definition to get point value
     final activity = activities.firstWhere((a) => a.id == activityId);
     final completedActivity = CompletedActivity(activityId: activityId, date: DateTime.now());
 
     history.add(completedActivity);
     points += activity.points;
 
-    await _saveUserDataToFirestore(); // ✅ Sync immediately
+    await _saveUserDataToFirestore();
     update();
   }
 
+  /// Toggle activity selection
   void toggleSelect(String activityId) {
     if (isActivityDoneToday(activityId)) return;
     if (selectedActivitiesToday.contains(activityId)) {
-      selectedActivitiesToday.remove(activityId);
+      selectedActivitiesToday.remove(activityId); // Deselect if already selected
     } else {
-      selectedActivitiesToday.add(activityId);
+      selectedActivitiesToday.add(activityId);    // Select if not selected
     }
     update();
   }
-
   bool isSelected(String activityId) => selectedActivitiesToday.contains(activityId);
 
-  Future<void> saveSelectedToday() async {
-    if (selectedActivitiesToday.isEmpty) return;
+  /// Complete all selected activities at once
+  Future<bool> saveSelectedToday() async {
+    if (selectedActivitiesToday.isEmpty) return false;
+    // final activitiesCount = selectedActivitiesToday.length;
+
+    // Complete each selected activity
     for (final activityId in selectedActivitiesToday.toList()) {
       if (!isActivityDoneToday(activityId)) {
         await completeActivity(activityId);
       }
     }
     selectedActivitiesToday.clear();
-    await _saveUserDataToFirestore(); // ✅ Sync after save
+    await _saveUserDataToFirestore();
     update();
+    
+    return true; // Successfully saved activities
   }
 
+  /// Show activities from different time periods
   void setHistoryFilter(String filter) {
     if (filter == historyFilter) return;
     historyFilter = filter;
@@ -268,21 +295,21 @@ class AppController extends GetxController {
     update();
   }
 
+  ///Dashboard screen date picker
   void setHistoryDay(DateTime day) {
     selectedDay = DateTime(day.year, day.month, day.day);
     update();
   }
-
   void setHistoryMonth(DateTime month) {
     selectedMonth = DateTime(month.year, month.month, 1);
-    update();
+    update(); // Refresh dashboard to show activities from selected month
   }
-
   void setHistoryYear(int year) {
     selectedYear = year;
-    update();
+    update(); // Refresh dashboard to show activities from selected year
   }
 
+  /// Calculate which badges user has earned based on points
   List<BadgeModel> get badges {
     final earnedBadges = <BadgeModel>[];
     if (points >= 250) earnedBadges.add(const BadgeModel(tier: BadgeTier.bronze, threshold: 250));
@@ -291,7 +318,9 @@ class AppController extends GetxController {
     return earnedBadges;
   }
 
+  /// Get personalized eco tips based on user's completed activities
   List<EcoTip> personalizedTips() {
+    // Get list of activities user completed today
     final completedToday = activities
         .where((activity) => isActivityDoneToday(activity.id))
         .map((activity) => activity.id)
@@ -299,6 +328,7 @@ class AppController extends GetxController {
 
     if (completedToday.isEmpty) return tips.take(3).toList();
 
+    // Find tips that match user's completed activities
     final matchingTips = tips.where((tip) =>
         tip.tags.any((tag) => completedToday.contains(_mapTagToActivity(tag)))).toList();
 
@@ -307,20 +337,14 @@ class AppController extends GetxController {
         : tips.take(3).toList();
   }
 
+  ///personalizedTips() to match tips with completed activities
   String _mapTagToActivity(String tag) {
     switch (tag) {
-      case 'biking':
-        return 'bike';
       case 'bags':
       case 'reusable':
         return 'bags';
       case 'tree':
         return 'tree';
-      case 'transport':
-      case 'public_transport':
-      case 'bus':
-      case 'train':
-        return 'public_transport';
       case 'compost':
         return 'compost';
       case 'water':

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1062529289779",
+    "firebase_url": "https://ecosteps-5a5f1-default-rtdb.firebaseio.com",
+    "project_id": "ecosteps-5a5f1",
+    "storage_bucket": "ecosteps-5a5f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1062529289779:android:fbe35bca9a412340dcdd46",
+        "android_client_info": {
+          "package_name": "com.ecosteps.eco_steps"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1062529289779-nucjekqng7nmg179l6q8rv2e5lqu25cv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ecosteps.eco_steps",
+            "certificate_hash": "62048b829ae038a4ac56c47ebc70bc0e2a512d9a"
+          }
+        },
+        {
+          "client_id": "1062529289779-6fmegc6imj2hdutjjm7611d1tpgh4pkh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsofDip3kWU9pLExrBOMP2SpwYQbgo1yw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1062529289779-6fmegc6imj2hdutjjm7611d1tpgh4pkh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

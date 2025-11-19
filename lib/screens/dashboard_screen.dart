@@ -35,11 +35,112 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildScoreCard(BuildContext context) {
+    return GetBuilder<AppController>(
+      builder: (controller) {
+        return Card(
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          color: Colors.green.shade50,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade100,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(
+                    Icons.eco,
+                    size: 48,
+                    color: Colors.green.shade700,
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Total Green Score',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Colors.green.shade800,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
+
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${controller.points}',
+                        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                          color: Colors.green.shade700,
+                          fontWeight: FontWeight.bold,
+                          fontSize:22,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                _buildNextBadgeInfo(controller.points),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildNextBadgeInfo(int currentPoints) {
+    String nextBadge = '';
+    int pointsNeeded = 0;
+
+    if (currentPoints < 250) {
+      nextBadge = 'Bronze';
+      pointsNeeded = 250 - currentPoints;
+    } else if (currentPoints < 600) {
+      nextBadge = 'Silver';
+      pointsNeeded = 600 - currentPoints;
+    } else if (currentPoints < 1000) {
+      nextBadge = 'Gold';
+      pointsNeeded = 1000 - currentPoints;
+    } else {
+      return const Column(
+        children: [
+          Icon(Icons.emoji_events, color: Colors.amber, size: 32),
+          Text('Max Level!', style: TextStyle(fontWeight: FontWeight.bold)),
+        ],
+      );
+    }
+
+    return Column(
+      children: [
+        Icon(
+          Icons.emoji_events_outlined,
+          color: Colors.grey.shade400,
+          size: 32,
+        ),
+        Text(
+          '$pointsNeeded to $nextBadge',
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildBadgesSection(BuildContext context) {
     return GetBuilder<AppController>(
       builder: (controller) {
         final badges = controller.badges;
-        
+
         return Card(
           elevation: 2,
           shape: RoundedRectangleBorder(
@@ -94,7 +195,7 @@ class DashboardScreen extends StatelessWidget {
           Text(
             'No badges yet',
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
               color: Colors.grey.shade600,
             ),
@@ -111,106 +212,6 @@ class DashboardScreen extends StatelessWidget {
       ),
     );
   }
-
-
-  Widget _buildScoreCard(BuildContext context) {
-    return GetBuilder<AppController>(
-      builder: (controller) {
-        return Card(
-          elevation: 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          color: Colors.green.shade50,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.green.shade100,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Icon(
-                    Icons.eco,
-                    size: 48,
-                    color: Colors.green.shade700,
-                  ),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Total Green Score',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: Colors.green.shade800,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${controller.points}',
-                        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                              color: Colors.green.shade700,
-                              fontWeight: FontWeight.bold,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                _buildNextBadgeInfo(controller.points),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildNextBadgeInfo(int currentPoints) {
-    String nextBadge = '';
-    int pointsNeeded = 0;
-    
-    if (currentPoints < 250) {
-      nextBadge = 'Bronze';
-      pointsNeeded = 250 - currentPoints;
-    } else if (currentPoints < 600) {
-      nextBadge = 'Silver';
-      pointsNeeded = 600 - currentPoints;
-    } else if (currentPoints < 1000) {
-      nextBadge = 'Gold';
-      pointsNeeded = 1000 - currentPoints;
-    } else {
-      return const Column(
-        children: [
-          Icon(Icons.emoji_events, color: Colors.amber, size: 32),
-          Text('Max Level!', style: TextStyle(fontWeight: FontWeight.bold)),
-        ],
-      );
-    }
-    
-    return Column(
-      children: [
-        Icon(
-          Icons.emoji_events_outlined,
-          color: Colors.grey.shade400,
-          size: 32,
-        ),
-        Text(
-          '$pointsNeeded to $nextBadge',
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
-  }
-
 
   Widget _buildActivityHistory(BuildContext context) {
     return GetBuilder<AppController>(
@@ -286,7 +287,7 @@ class DashboardScreen extends StatelessWidget {
                       Text(
                         'No activities yet',
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: Colors.grey.shade600,
                         ),
@@ -330,7 +331,16 @@ class DashboardScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: Row(
             children: [
-              Text(dateLabel, style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+              Flexible(
+              child: Text(
+                dateLabel, 
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ), 
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
               const Spacer(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -346,8 +356,16 @@ class DashboardScreen extends StatelessWidget {
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             dense: true,
             leading: CircleAvatar(backgroundColor: Colors.green.shade100, child: Icon(Icons.check, color: Colors.green.shade600, size: 18)),
-            title: Text(activityDef.title, overflow: TextOverflow.ellipsis),
-            subtitle: Text(DateFormat('HH:mm').format(activity.date), overflow: TextOverflow.ellipsis),
+            title: Text(
+              activityDef.title, 
+              style: const TextStyle(fontSize: 15),
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(
+              DateFormat('HH:mm').format(activity.date), 
+              style: const TextStyle(fontSize: 13),
+              overflow: TextOverflow.ellipsis,
+            ),
             trailing: Text('+${activityDef.points}', style: TextStyle(color: Colors.green.shade700, fontWeight: FontWeight.bold)),
           );
         }),
@@ -396,7 +414,7 @@ class DashboardScreen extends StatelessWidget {
 
 
 }
-
+/// Chips to select history filter: day, month, year
 class _HistoryFilterChips extends StatelessWidget {
   final String value;
   final void Function(String) onChanged;
@@ -476,7 +494,6 @@ class _HistorySelectionControls extends StatelessWidget {
           ],
         );
       }
-
       if (filter == 'month') {
         final sel = controller.selectedMonth;
         final label = DateFormat('MMMM yyyy').format(sel);
@@ -510,8 +527,7 @@ class _HistorySelectionControls extends StatelessWidget {
           ],
         );
       }
-
-      // year
+      // year filter
       final selYear = controller.selectedYear;
       final startYear = (selYear - 5);
       final endYear = (selYear + 5);

@@ -3,16 +3,15 @@ import '../models/badge.dart';
 
 class BadgeCard extends StatelessWidget {
   final BadgeModel badge;
-  
+
   const BadgeCard({
     super.key,
     required this.badge,
   });
-
   @override
   Widget build(BuildContext context) {
     final badgeColor = _getBadgeColor(badge.tier);
-    
+
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
       color: badgeColor.withValues(alpha: 0.1),
@@ -64,7 +63,6 @@ class BadgeCard extends StatelessWidget {
       ),
     );
   }
-
   Color _getBadgeColor(BadgeTier tier) {
     switch (tier) {
       case BadgeTier.bronze:

@@ -5,34 +5,25 @@ import 'eco_guides_details_screen.dart';
 
 class EcoGuidesScreen extends StatelessWidget {
   static const String route = '/eco_guides';
-  // static const int navIndex = 2;
 
   const EcoGuidesScreen({super.key});
 
   // Simple list of activity names
   final List<String> activities = const [
-    'Composting',
-    'Carpooling',
+    'Recycling',
     'Tree Planting',
-    'Recycling Plastic',
-    'Saving Water',
-    'Using Reusable Bags',
-    'Using Public Transport',
-    'Switching to LED Lights',
-    'Reducing Food Waste',
-    'Using Solar Energy',
-    'Avoiding Fast Fashion',
-    'Biking or Walking',
-    'Eco-friendly Cleaning',
-    'Paperless Lifestyle',
-    'Growing Indoor Plants',
+    'Reusable Bags',
+    'Composting',
+    'Water Saving',
+    'Energy Saving',
+    'No Plastic Use',
+    'Carpooling',
   ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Eco-Friendly Activities'),
-        centerTitle: true,
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
@@ -63,7 +54,7 @@ class EcoGuidesScreen extends StatelessWidget {
                   activity,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: Colors.green,
                   ),

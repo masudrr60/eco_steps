@@ -10,7 +10,6 @@ class ActivityDef {
         'title': title,
         'points': points,
       };
-
   factory ActivityDef.fromJson(Map<String, dynamic> json) => ActivityDef(
         id: json['id'] ?? '',
         title: json['title'] ?? '',

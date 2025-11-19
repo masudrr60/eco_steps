@@ -12,8 +12,6 @@ class ProfileScreen extends StatefulWidget {
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 class _ProfileScreenState extends State<ProfileScreen> {
-  
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,7 +195,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               Text(
                 'EcoSteps',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8),
               Text('Version 1.0.0'),
@@ -209,16 +207,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Text(
                 'Made with ❤️ for a greener planet',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16,
                   fontStyle: FontStyle.italic,
                   color: Colors.green,
                 ),
               ),
-              SizedBox(height: 16,),
+              SizedBox(height: 16),
               Text(
                 'Contact Us: masudrr60@gmail.com',
                 style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 8),

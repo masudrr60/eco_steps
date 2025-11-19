@@ -1,14 +1,15 @@
 [
-  {"id": 1, "text": "Carry a reusable water bottle to reduce plastic waste.", "tags": ["reusable", "bottle"]},
-  {"id": 2, "text": "Turn off lights when not in use to save energy.", "tags": ["energy", "home"]},
-  {"id": 3, "text": "Use a bike or walk for short trips to cut emissions.", "tags": ["biking", "walking"]},
-  {"id": 4, "text": "Bring reusable bags for shopping.", "tags": ["reusable", "bags"]},
-  {"id": 5, "text": "Plant a tree or support local greening initiatives.", "tags": ["tree", "planting"]},
-  {"id": 6, "text": "Compost food scraps to reduce landfill waste.", "tags": ["composting", "waste"]},
-  {"id": 7, "text": "Choose energy-efficient appliances.", "tags": ["energy", "appliances"]},
-  {"id": 8, "text": "Reduce meat consumption to lower your carbon footprint.", "tags": ["diet", "carbon"]},
-  {"id": 9, "text": "Support local farmers by buying local produce.", "tags": ["local", "produce"]},
-  {"id": 10, "text": "Use public transportation whenever possible.", "tags": ["public transport", "commute"]}
-
-
+  {"id": 1, "text": "Carry a reusable water bottle to reduce plastic waste.", "tags": ["no_plastic", "reusable"]},
+  {"id": 2, "text": "Turn off lights when not in use to save energy.", "tags": ["energy", "power"]},
+  {"id": 3, "text": "Use a bike or walk for short trips to cut emissions.", "tags": ["carpool"]},
+  {"id": 4, "text": "Bring reusable bags for shopping.", "tags": ["bags", "reusable"]},
+  {"id": 5, "text": "Plant a tree or support local greening initiatives.", "tags": ["tree"]},
+  {"id": 6, "text": "Compost food scraps to reduce landfill waste.", "tags": ["compost"]},
+  {"id": 7, "text": "Choose energy-efficient appliances.", "tags": ["energy", "energy_saving"]},
+  {"id": 8, "text": "Support local farmers by buying local produce.", "tags": ["compost"]},
+  {"id": 9, "text": "Use public transportation whenever possible.", "tags": ["carpool"]},
+  {"id": 10, "text": "Sort your waste properly and recycle materials like paper, plastic, and glass.", "tags": ["recycle"]},
+  {"id": 11, "text": "Take shorter showers to conserve water.", "tags": ["water", "water_saving"]},
+  {"id": 12, "text": "Unplug electronics when not in use to save energy.", "tags": ["energy", "power"]},
+  {"id": 13, "text": "Start a small garden to grow your own vegetables.", "tags": ["tree", "compost"]}
 ]

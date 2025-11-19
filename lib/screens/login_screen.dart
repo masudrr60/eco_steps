@@ -1,7 +1,8 @@
-import 'package:eco_steps/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../controllers/app_controller.dart';
+import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String route = '/login';
@@ -93,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.green.shade200.withOpacity(0.3),
+            color: Colors.green.shade200.withValues(alpha: 0.3),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -123,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
         label: Text(
           _isLoading ? 'Signing in...' : 'Sign in with Google',
           style: const TextStyle(
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.5,
           ),
@@ -139,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
         'By signing in, you agree to our Terms of Service\nand Privacy Policy',
         textAlign: TextAlign.center,
         style: TextStyle(
-          fontSize: 12,
+          fontSize: 13,
           color: Colors.grey.shade500,
           height: 1.5,
         ),

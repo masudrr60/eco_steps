@@ -6,106 +6,97 @@ class EcoGuidesDetailsScreen extends StatelessWidget {
   const EcoGuidesDetailsScreen({super.key, required this.activityName});
 
   static final Map<String, Map<String, String>> activityInfo = {
-    'Composting': {
+    'Recycling': {
       'why':
-      'Food waste in landfills releases methane gas, a major contributor to climate change.',
+      'Recycling reduces the need for extracting new raw materials, saves energy, and prevents environmental damage. It also decreases landfill waste, reducing soil and water pollution.',
       'how':
-      'Composting turns waste into nutrient-rich soil, improving garden health and reducing pollution.',
+      'Recycling works by collecting used materials like plastic, paper, glass, or metal and processing them to create new products, supporting a circular economy.',
       'start':
-      '1️⃣ Collect food scraps in a bin.\n2️⃣ Mix them with dry leaves or paper regularly.'
-    },
-    'Carpooling': {
-      'why':
-      'Car emissions are one of the biggest sources of air pollution and greenhouse gases.',
-      'how': 'Carpooling reduces fuel use, cuts emissions, and saves money.',
-      'start':
-      '1️⃣ Share rides with colleagues.\n2️⃣ Use carpool apps or plan regular routes with friends.'
+      '1️⃣ Separate your waste into plastic, paper, glass, and metal.'
+          '\n2️⃣ Clean and dry plastic containers before recycling.'
+          '\n3️⃣  Avoid single-use plastics and choose recyclable items.'
     },
     'Tree Planting': {
       'why':
-      'Deforestation leads to carbon buildup and loss of biodiversity.',
+      'Trees absorb CO₂, release oxygen, improve air quality, prevent soil erosion, and support wildlife. Tree planting is a long-term solution against climate change.',
       'how':
-      'Trees absorb carbon dioxide and release oxygen, cleaning the air and supporting wildlife.',
+      'Planting trees restores natural ecosystems, reduces heat, creates shade, and improves environmental conditions for future generations.',
       'start':
-      '1️⃣ Join local tree drives.\n2️⃣ Plant a tree in your home or community garden.'
+      '1️⃣ Choose climate-friendly tree species.'
+          '\n2️⃣ Plant during morning or late afternoon for better growth.'
+          '\n3️⃣ Water regularly in the first 2 months.'
+          '\n4️⃣ Protect the sapling with bamboo sticks.'
     },
-    'Recycling Plastic': {
-      'why': 'Plastic takes hundreds of years to decompose and harms ocean life.',
-      'how': 'Recycling keeps plastic out of landfills and saves resources.',
-      'start':
-      '1️⃣ Separate recyclable items.\n2️⃣ Drop them at a recycling center regularly.'
-    },
-    'Saving Water': {
-      'why': 'Freshwater is limited, and wasteful use causes shortages.',
-      'how':
-      'Water conservation keeps natural ecosystems balanced and ensures sustainability.',
-      'start':
-      '1️⃣ Fix leaks immediately.\n2️⃣ Turn off the tap while brushing or washing dishes.'
-    },
-    'Using Reusable Bags': {
-      'why': 'Plastic bags pollute soil and harm wildlife.',
-      'how': 'Reusable bags cut down plastic waste and reduce landfill pressure.',
-      'start':
-      '1️⃣ Carry cloth bags for shopping.\n2️⃣ Keep one in your backpack or car.'
-    },
-    'Using Public Transport': {
-      'why': 'Private vehicles create traffic and heavy emissions.',
-      'how': 'Public transport reduces fuel use and urban pollution.',
-      'start':
-      '1️⃣ Take buses or trains for daily commutes.\n2️⃣ Plan routes using transport apps.'
-    },
-    'Switching to LED Lights': {
-      'why': 'Old bulbs consume more power and burn out faster.',
-      'how': 'LEDs use less energy and last longer, reducing electricity waste.',
-      'start':
-      '1️⃣ Replace bulbs room by room.\n2️⃣ Choose warm-white LEDs for comfort and efficiency.'
-    },
-    'Reducing Food Waste': {
+
+    'Reusable Bags': {
       'why':
-      'Wasted food means wasted energy, water, and effort in production.',
-      'how': 'Reducing food waste lowers methane emissions and saves resources.',
-      'start': '1️⃣ Plan meals smartly.\n2️⃣ Store leftovers properly for reuse.'
+      'Single-use plastics harm oceans, wildlife, and take centuries to decompose. Reusable bags reduce plastic pollution and environmental damage.',
+      'how':
+      'Switching to cloth, jute, or recycled material bags helps lower daily plastic waste and encourages sustainable habits.',
+      'start':
+      '1️⃣ Keep reusable bags in your backpack or bike.'
+          '\n2️⃣ Carry a foldable bag for sudden shopping.'
+          '\n3️⃣ Refuse plastic bags.'
+          '\n4️⃣ Clean reusable bags weekly to maintain hygiene.'
     },
-    'Using Solar Energy': {
+
+    'Composting': {
       'why':
-      'Burning fossil fuels for power increases CO₂ and air pollution.',
+      'Food waste in landfills releases methane, a greenhouse gas far stronger than CO₂. Composting eliminates this pollution and turns waste into useful fertilizer.',
       'how':
-      'Solar energy is clean and renewable, reducing greenhouse gas emissions.',
-      'start': '1️⃣ Install solar panels.\n2️⃣ Use solar lamps or chargers at home.'
-    },
-    'Avoiding Fast Fashion': {
-      'why': 'Fast fashion creates tons of textile waste and pollution.',
-      'how':
-      'Sustainable clothing reduces waste and supports ethical practices.',
+      'Composting breaks down organic waste into nutrient-rich soil, improving plant health and promoting sustainable waste management.',
       'start':
-      '1️⃣ Buy quality clothes less often.\n2️⃣ Donate or upcycle old garments.'
+      '1️⃣ Collect fruit and vegetable scraps in a bin.'
+          '\n2️⃣ Add dry leaves to balance moisture.'
+          '\n3️⃣ Mix the compost weekly for airflow.'
+          '\n4️⃣ Use finished compost in gardens.'
     },
-    'Biking or Walking': {
-      'why': 'Short trips by car waste fuel and worsen air quality.',
-      'how': 'Biking or walking cuts emissions and boosts your health.',
-      'start':
-      '1️⃣ Walk to nearby stores.\n2️⃣ Bike for short commutes instead of driving.'
-    },
-    'Eco-friendly Cleaning': {
-      'why': 'Chemical cleaners harm water sources and aquatic life.',
-      'how': 'Natural cleaners protect health and the environment.',
-      'start':
-      '1️⃣ Use vinegar or baking soda mixes.\n2️⃣ Avoid harsh chemical products.'
-    },
-    'Paperless Lifestyle': {
-      'why': 'Paper waste contributes to deforestation.',
-      'how':
-      'Digital alternatives save trees and reduce energy use in production.',
-      'start':
-      '1️⃣ Use online notes and receipts.\n2️⃣ Switch to e-billing and digital forms.'
-    },
-    'Growing Indoor Plants': {
+
+    'Water Saving': {
       'why':
-      'Urban pollution reduces air quality indoors and outdoors.',
+      'Fresh water is limited. Saving water reduces pressure on reservoirs and groundwater, protects ecosystems, and helps prevent drought.',
       'how':
-      'Plants clean the air and reduce toxins while improving mood.',
+      'Water saving means reducing unnecessary usage through mindful habits and efficient appliances.',
       'start':
-      '1️⃣ Start with easy plants like aloe vera.\n2️⃣ Water and sun them regularly.'
+      '1️⃣ Turn off taps while brushing or washing.'
+          '\n2️⃣ Fix leaking pipes immediately.'
+          '\n3️⃣ Take shorter showers (5–7 minutes).'
+          '\n4️⃣ Reuse water for gardening when possible.'
+    },
+
+    'Energy Saving': {
+      'why':
+      'Saving energy lowers carbon emissions from power plants, reduces global warming, and helps cut electricity bills.',
+      'how':
+      'Energy saving includes efficient appliance use, turning off unused devices, and reducing power consumption.',
+      'start':
+      '1️⃣ Turn off lights, fans, and chargers when unused.'
+          '\n2️⃣ Use LED bulbs instead of incandescent ones.'
+          '\n3️⃣ Unplug electronics to prevent phantom energy use.'
+    },
+
+    'No Plastic Use': {
+      'why':
+      'Plastic pollution harms marine life, contaminates food chains, and remains in the environment for hundreds of years.',
+      'how':
+      'Reducing plastic use by choosing eco-friendly alternatives helps protect ecosystems and human health.',
+      'start':
+      '1️⃣ Use steel or glass bottles instead of plastic.'
+          '\n2️⃣ Avoid plastic straws and cutlery.'
+          '\n3️⃣ Choose products with minimal packaging.'
+          '\n4️⃣ Switch to bamboo or wooden household items.'
+    },
+
+    'Carpooling': {
+      'why':
+      'Carpooling reduces traffic, saves fuel, decreases air pollution, and lowers noise levels. Fewer cars mean fewer emissions.',
+      'how':
+      'Sharing rides with friends or coworkers reduces environmental impact and transportation costs.',
+      'start':
+      '1️⃣ Plan timing with friends or colleagues.'
+          '\n2️⃣ Share fuel or fare costs fairly.'
+          '\n3️⃣ Use navigation apps for efficient routes.'
+          '\n4️⃣ Maintain the car to reduce emissions.'
     },
   };
 
@@ -148,11 +139,11 @@ class EcoGuidesDetailsScreen extends StatelessWidget {
             children: [
               Text(title,
                   style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.green)),
               const SizedBox(height: 10),
-              Text(content, style: const TextStyle(fontSize: 16, height: 1.6)),
+              Text(content, style: const TextStyle(fontSize: 15, height: 1.5)),
             ],
           ),
         ),

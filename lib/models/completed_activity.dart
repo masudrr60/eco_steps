@@ -4,6 +4,7 @@ class CompletedActivity {
 
   const CompletedActivity({required this.activityId, required this.date});
 
+
   Map<String, dynamic> toJson() => {
         'activityId': activityId,
         'date': date.toIso8601String(),
