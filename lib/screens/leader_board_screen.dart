@@ -96,9 +96,10 @@ class LeaderBoardScreen extends StatelessWidget {
   /// Single leaderboard item
   Widget _buildLeaderboardItem(BuildContext context, LeaderboardUser user, int index) {
     final rankColors = [
-      Colors.amber,
-      Colors.grey.shade400,
-      Colors.brown.shade400,
+      Colors.red.shade900,
+      Colors.red.shade400,
+      Colors.orange.shade600,
+      Colors.amber.shade400,
       Colors.green.shade300,
       Colors.green.shade300,
     ];
@@ -109,6 +110,8 @@ class LeaderBoardScreen extends StatelessWidget {
       Icons.looks_3,
       Icons.looks_4,
       Icons.looks_5,
+      Icons.looks_6,
+
     ];
 
     final rankColor = rankColors[index];

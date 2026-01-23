@@ -411,8 +411,6 @@ class DashboardScreen extends StatelessWidget {
       trailing: Text('+${e.value}', style: const TextStyle(fontWeight: FontWeight.bold)),
     )).toList();
   }
-
-
 }
 /// Chips to select history filter: day, month, year
 class _HistoryFilterChips extends StatelessWidget {

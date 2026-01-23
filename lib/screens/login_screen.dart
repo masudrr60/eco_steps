@@ -45,14 +45,14 @@ class _LoginScreenState extends State<LoginScreen> {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Colors.green.shade50,
             shape: BoxShape.circle,
           ),
           child: Icon(
             Icons.eco,
-            size: 80,
+            size: 90,
             color: Colors.green.shade600,
           ),
         ),
@@ -141,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 13,
-          color: Colors.grey.shade500,
+          color: Colors.black54,
           height: 1.5,
         ),
       ),
@@ -163,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _showErrorSnackBar(errorMessage);
       }
     } catch (e) {
-      _showErrorSnackBar('Google sign in failed. Please try again.');
+      _showErrorSnackBar('Sign in failed');
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);

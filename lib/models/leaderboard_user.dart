@@ -7,7 +7,6 @@ class LeaderboardUser {
     required this.points,
     required this.rank,
   });
-
   factory LeaderboardUser.fromMap(Map<String, dynamic> map, int rank) {
     return LeaderboardUser(
       name: map['displayName'] ?? 'Unknown',

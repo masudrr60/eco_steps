@@ -43,7 +43,7 @@ class AppController extends GetxController {
     ActivityDef(id: 'compost', title: 'Composting', points: 1),
     ActivityDef(id: 'water', title: 'Water Saving', points: 5),
     ActivityDef(id: 'energy', title: 'Energy Saving', points: 4),
-    ActivityDef(id: 'no_plastic', title: 'No Plastic Use', points: 5),
+    ActivityDef(id: 'no_plastic', title: 'No Plastic Use',points: 5),
     ActivityDef(id: 'carpool', title: 'Carpooling', points: 2),
   ];
 
@@ -363,4 +363,5 @@ class AppController extends GetxController {
         return tag;
     }
   }
+
 }

@@ -9,7 +9,6 @@ class AppBottomNavigation extends StatelessWidget {
     super.key,
     required this.currentIndex,
   });
-
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
